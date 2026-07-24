@@ -1,0 +1,10 @@
+{
+  "blockchain": "ARC-TESTNET",
+  "contractId": "019f6afd-3112-75d2-9696-4617840b541e",
+  "transactionId": "b31ea781-f4f6-5adb-9e82-be8873611a28",
+  "contractAddress": "0x45bad990334dd0698c1a4a704d3b35cbb3a2133d",
+  "deployerWalletId": "d3f67f70-431a-59ab-b072-fd8da6495a95",
+  "deployerAddress": "0x8407cbfc717c0e2fe5ccb29a369b71170b83f383",
+  "txHash": "0xce4945dceb75351db3d53d17b2f23295e19852ac76d8f65a2ffac3643d1ba73a",
+  "status": "COMPLETE"
+}

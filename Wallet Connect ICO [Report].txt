@@ -1,0 +1,55 @@
+Wallet Connect ICO [Report]  (POOL WAS 4X over Filled)
+
+Total Funds Raised = $2271
+Total Funds Committed = $2271
+
+
+Total Allocation Received From $2271 Committed = $400
+Total Token Received = $1996
+Total Refund Received = $1871 
+
+Individual Committed Funds [$]
+-p1 = 100
+-p2 = 91
+-p3 = 100
+-p4 = 155
+-p5 = 293
+-p6 = 1045
+-p7 = 95
+-p8 = 489
+     ----
+     2271
+     ----
+
+Individual % Allocation
+-p1= 4.4
+-p2= 4
+-p3= 6.8
+-p4= 4.4
+-p5= 12.9
+-p6= 41
+-p7= 4.1
+-p8= 22.4
+
+Individual Committed in $ & Token Share
+-p1= 17.6 [87 WTC]
+-p2= 16   [80 WTC]
+-p3= 27.2 [135 WTC]
+-p4= 17.6 [87 WTC]
+-p5= 51.6 [257 WTC]
+-p6= 164  [818 WTC]
+-p7= 16.4 [82 WTC]
+-p8= 22.4 [450 WTC]
+
+Individual Refund in $
+-p1= 82
+-p2= 75
+-p3= 127
+-p4= 82
+-p5= 241
+-p6= 881
+-p7= 76
+-p8= 399
+
+to check your allocated WTC, Trace your 'p' by your deposit...
+Note: all deposited that committed more than $2,000 were given an average Allocation of $400 equivalent to 1996 WTC Tokens 

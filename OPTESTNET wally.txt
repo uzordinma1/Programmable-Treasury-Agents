@@ -1,0 +1,6 @@
+WIF OPTESTNET p.ker
+cVd2P8UaANpHWDDkpod9abHkDDrrwfSp2AmMdzv56AGzrexyZyV1
+
+
+hex Pkey
+efe4eaee81e8e78f7b017c9aa314b09833873d4876187d5420c1d7cd0d46f216

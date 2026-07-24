@@ -1,0 +1,20 @@
+Wallet Set ID: 612bae84-c21a-58b8-919c-5f84f60f2692
+
+Wallet Details:
+
+ID: d3f67f70-431a-59ab-b072-fd8da6495a95
+Address: 0x8407cbfc717c0e2fe5ccb29a369b71170b83f383
+Blockchain: ARC-TESTNET
+Account Type: SCA (Smart Contract Account)
+State: LIVE
+Custody Type: DEVELOPER
+
+
+
+first contarct 
+
+contractIds: 019e5a8b-f01c-7520-806a-7e81e9ad9b93
+transactionId: 12a5695d-e7b4-5a07-a28c-a978d1b3c649
+
+
+
