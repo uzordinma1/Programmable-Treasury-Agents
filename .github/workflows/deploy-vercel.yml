@@ -2,6 +2,15 @@ name: Deploy web/ to Vercel (manual)
 
 on:
   workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Deployment mode for Vercel'
+        required: true
+        default: 'preview'
+        type: choice
+        options:
+          - preview
+          - production
 
 jobs:
   vercel-deploy:
@@ -27,9 +36,19 @@ jobs:
         id: vercel
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ENV: ${{ github.event.inputs.environment }}
         run: |
           set -o pipefail
-          vercel --cwd web --prod --token "$VERCEL_TOKEN" --confirm 2>&1 | tee vercel-out.txt
+          if [ "$VERCEL_ENV" = "production" ]; then
+            deployFlags="--prod"
+          else
+            deployFlags=""
+          fi
+          vercel --cwd web $deployFlags --token "$VERCEL_TOKEN" --confirm 2>&1 | tee vercel-out.txt
+
+      - name: Show deployed URL
+        run: |
+          grep -Eo 'https://[a-zA-Z0-9./-]+(vercel\.app|now\.sh)' vercel-out.txt | head -1 || true
 
       - name: Upload deployment output
         uses: actions/upload-artifact@v4

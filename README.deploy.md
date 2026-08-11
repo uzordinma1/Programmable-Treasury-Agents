@@ -38,7 +38,8 @@ Vercel (recommended quick deploy):
 
 1. Add a repository secret `VERCEL_TOKEN` (your Vercel personal token).
 2. Push this repo to GitHub.
-3. In GitHub Actions, run the workflow 'Deploy web/ to Vercel (manual)'. The workflow will call the Vercel CLI and upload the deploy logs as an artifact. The Vercel URL will appear in the Action logs.
+3. In GitHub Actions, run the workflow 'Deploy web/ to Vercel (manual)'. Choose `preview` to create a Vercel preview deployment or `production` for a live production deploy.
+4. The workflow will call the Vercel CLI and the deployed URL will appear in the Action logs.
 
 Alternatively, deploy locally with the Vercel CLI:
 
