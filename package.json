@@ -1,0 +1,31 @@
+{
+  "name": "arc-ai-treasury-agent",
+  "version": "1.0.0",
+  "description": "AI-assisted, policy-enforced treasury manager for native USDC on Circle Arc Testnet.",
+  "type": "module",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "create:wallet": "node scripts/create-wallet.mjs",
+    "deploy:circle": "node scripts/deploy-circle.mjs",
+    "contract:status": "node scripts/get-contract.mjs",
+    "contract:read": "node scripts/read-contract.mjs",
+    "contract:execute": "node scripts/execute-contract.mjs",
+    "transaction:status": "node scripts/get-transaction.mjs",
+    "treasury:fund": "node scripts/treasury.mjs fund",
+    "treasury:allow-target": "node scripts/treasury.mjs allow-target",
+    "treasury:set-agent": "node scripts/treasury.mjs set-agent",
+    "treasury:set-policy": "node scripts/treasury.mjs set-policy",
+    "treasury:propose": "node scripts/treasury.mjs propose",
+    "treasury:approve": "node scripts/treasury.mjs approve",
+    "treasury:execute": "node scripts/treasury.mjs execute",
+    "treasury:cancel": "node scripts/treasury.mjs cancel",
+    "check": "npm run compile"
+  },
+  "dependencies": {
+    "@circle-fin/developer-controlled-wallets": "^8.0.0",
+    "@circle-fin/smart-contract-platform": "^2.0.0",
+    "dotenv": "^16.4.7",
+    "solc": "^0.8.30",
+    "viem": "^2.51.3"
+  }
+}

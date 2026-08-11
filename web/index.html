@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Arc Treasury Agent Dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Arc Treasury Agent</p>
+        <h1>Programmable Treasury Dashboard</h1>
+        <p class="hero-copy">Manage proposals, approvals, execution, and treasury policy for your Arc Testnet treasury agent.</p>
+      </div>
+      <div class="status-panel">
+        <p>Status: <span id="status">starting...</span></p>
+      </div>
+    </header>
+
+    <main class="page-grid">
+      <section class="card">
+        <h2>Wallet</h2>
+        <div class="field-row">
+          <div>
+            <p class="field-label">Connected account</p>
+            <div id="connectedAccount" class="monospace">not connected</div>
+          </div>
+          <button id="connectWallet" class="button">Connect Wallet</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Contract Status</h2>
+        <div class="contract-grid">
+          <div><span class="label">Address</span><div id="contractAddress" class="mono-value"></div></div>
+          <div><span class="label">RPC</span><div id="rpcUrl" class="mono-value"></div></div>
+          <div><span class="label">Chain</span><div id="chainId" class="mono-value"></div></div>
+          <div><span class="label">Owner</span><div id="contractOwner" class="mono-value"></div></div>
+          <div><span class="label">Agent</span><div id="agentAddress" class="mono-value"></div></div>
+          <div><span class="label">Total proposals</span><div id="proposalCount" class="mono-value"></div></div>
+          <div><span class="label">Treasury balance</span><div id="treasuryBalance" class="mono-value"></div></div>
+        </div>
+        <button id="refresh" class="button secondary">Refresh data</button>
+      </section>
+
+      <section class="card policy-card">
+        <h2>Policy & Spend Limits</h2>
+        <div class="policy-grid">
+          <div><span class="label">Single payment limit</span><div id="singlePaymentLimit" class="mono-value"></div></div>
+          <div><span class="label">Daily spend limit</span><div id="dailySpendLimit" class="mono-value"></div></div>
+          <div><span class="label">Minimum reserve</span><div id="minReserve" class="mono-value"></div></div>
+          <div><span class="label">Auto approval limit</span><div id="autoApprovalLimit" class="mono-value"></div></div>
+          <div><span class="label">Window start</span><div id="windowStart" class="mono-value"></div></div>
+          <div><span class="label">Spent this window</span><div id="spentThisWindow" class="mono-value"></div></div>
+        </div>
+      </section>
+
+      <section class="card wide-card">
+        <h2>Create Proposal</h2>
+        <form id="proposeForm" class="form-grid">
+          <label>Target address</label>
+          <input id="to" placeholder="0xRecipientOrStrategy" autocomplete="off" />
+          <label>Amount (USDC native, 18 decimals)</label>
+          <input id="amount" placeholder="10" inputmode="decimal" />
+          <label>Memo</label>
+          <input id="memo" placeholder="Invoice, vendor name, or note" />
+          <button type="submit" class="button">Submit proposal</button>
+        </form>
+      </section>
+
+      <section class="card wide-card">
+        <h2>Proposal Controls</h2>
+        <div class="control-grid">
+          <form id="proposalLookupForm" class="small-form">
+            <label>Proposal ID</label>
+            <input id="lookupId" placeholder="1" inputmode="numeric" />
+            <button type="submit" class="button secondary">View proposal</button>
+          </form>
+          <form id="approveForm" class="small-form">
+            <label>Proposal ID</label>
+            <input id="approveId" placeholder="1" inputmode="numeric" />
+            <button type="submit" class="button">Approve</button>
+          </form>
+          <form id="executeForm" class="small-form">
+            <label>Proposal ID</label>
+            <input id="executeId" placeholder="1" inputmode="numeric" />
+            <button type="submit" class="button">Execute</button>
+          </form>
+          <form id="cancelForm" class="small-form">
+            <label>Proposal ID</label>
+            <input id="cancelId" placeholder="1" inputmode="numeric" />
+            <button type="submit" class="button secondary">Cancel</button>
+          </form>
+        </div>
+        <div id="proposalDetails" class="proposal-details">Use 'View proposal' to load result details.</div>
+      </section>
+
+      <section class="card wide-card">
+        <h2>Allowlist Lookup</h2>
+        <form id="allowlistForm" class="form-grid">
+          <label>Target address</label>
+          <input id="allowlistTarget" placeholder="0xRecipientOrStrategy" autocomplete="off" />
+          <button type="submit" class="button">Check allowlist</button>
+        </form>
+        <div id="allowlistResult" class="mono-value" style="margin-top:12px;">Enter a target to verify.</div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Built for Arc Testnet. For CLI flows and deployment, use repository scripts or review README.md.</p>
+    </footer>
+
+    <script src="https://cdn.ethers.io/lib/ethers-6.6.3.min.js" type="application/javascript"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

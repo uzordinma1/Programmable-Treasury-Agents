@@ -1,0 +1,36 @@
+name: Publish web/ to GitHub Pages (manual)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Inject web runtime config
+        run: |
+          cat > web/config.json <<EOF
+          {
+            "contractAddress": "${{ secrets.TREASURY_CONTRACT_ADDRESS }}",
+            "rpcUrl": "${{ secrets.ARC_TESTNET_RPC_URL }}"
+          }
+          EOF
+        env:
+          TREASURY_CONTRACT_ADDRESS: ${{ secrets.TREASURY_CONTRACT_ADDRESS }}
+          ARC_TESTNET_RPC_URL: ${{ secrets.ARC_TESTNET_RPC_URL }}
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./web

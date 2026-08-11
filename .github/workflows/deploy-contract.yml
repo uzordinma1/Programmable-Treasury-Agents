@@ -1,0 +1,74 @@
+name: Deploy contract to Circle (manual)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy-contract:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Create .env from secrets
+        run: |
+          cat > .env <<EOF
+          CIRCLE_API_KEY=${{ secrets.CIRCLE_API_KEY }}
+          CIRCLE_ENTITY_SECRET=${{ secrets.CIRCLE_ENTITY_SECRET }}
+          CIRCLE_WALLET_SET_ID=${{ secrets.CIRCLE_WALLET_SET_ID }}
+          CIRCLE_WALLET_ID=${{ secrets.CIRCLE_WALLET_ID }}
+          CIRCLE_WALLET_ADDRESS=${{ secrets.CIRCLE_WALLET_ADDRESS }}
+          ARC_TESTNET_RPC_URL=${{ secrets.ARC_TESTNET_RPC_URL }}
+          ARC_BLOCKCHAIN=${{ secrets.ARC_BLOCKCHAIN }}
+          TREASURY_SINGLE_PAYMENT_LIMIT_USDC=${{ secrets.TREASURY_SINGLE_PAYMENT_LIMIT_USDC }}
+          TREASURY_DAILY_SPEND_LIMIT_USDC=${{ secrets.TREASURY_DAILY_SPEND_LIMIT_USDC }}
+          TREASURY_MIN_RESERVE_USDC=${{ secrets.TREASURY_MIN_RESERVE_USDC }}
+          TREASURY_AUTO_APPROVAL_LIMIT_USDC=${{ secrets.TREASURY_AUTO_APPROVAL_LIMIT_USDC }}
+          EOF
+
+      - name: Compile contracts
+        run: npm run compile
+
+      - name: Deploy contract (Circle)
+        id: deploy
+        run: |
+          npm run deploy:circle > deploy-out.json
+          cat deploy-out.json
+
+      - name: Extract contractId and save deployment metadata
+        id: save
+        run: |
+          node -e "const fs=require('fs'); const out=fs.readFileSync('deploy-out.json','utf8'); const m=out.match(/\"contractId\"\s*:\s*\"([^\"]+)\"/); if(!m){console.error('contractId not found'); process.exit(0);} const id=m[1]; const file='deployments/arc-ai-treasury-agent.arc-testnet.'+id+'.json'; fs.writeFileSync(file, out); console.log(file); console.log(id);"
+
+      - name: Commit deployment metadata
+        if: steps.save.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add deployments/*.json
+          git commit -m "Add deployment metadata from GitHub Actions"
+          git push
+
+      - name: Fetch contract status
+        run: |
+          # If CIRCLE_CONTRACT_ID is set in deploy-out.json it will be used by the get-contract script
+          node scripts/get-contract.mjs > contract-status.json || true
+          cat contract-status.json || true
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-artifacts
+          path: |
+            deploy-out.json
+            contract-status.json
